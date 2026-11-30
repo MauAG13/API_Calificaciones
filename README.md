@@ -44,6 +44,25 @@ El control automático de ventanas de Windows no estuvo disponible durante la pr
 
 ## Funcionalidad
 
+### Solicitudes visibles en Northflank Logs
+
+En **Services → api-calificaciones → Logs**, cada llamada a `/api/*` genera
+una línea JSON con `event: "http_request"`, método HTTP, ruta, estado,
+duración en milisegundos e identificador `requestId`. Activa **Live tailing**
+y busca `http_request` o una ruta, por ejemplo `/api/alumnos`.
+Se registran también los rechazos de autenticación y los errores de la API.
+`GET /salud` aparece periódicamente por la comprobación de salud de Northflank.
+
+Los registros se escriben en la salida estándar del contenedor, por lo que no
+requieren un servicio adicional. No incluyen cuerpos, parámetros de consulta,
+cookies ni cabeceras de autorización. La respuesta incluye `X-Request-ID`
+para localizar su registro. Las rutas aparecen cuando reciben una solicitud;
+esta pantalla no sustituye al catálogo de endpoints de `docs/API.md`.
+
+Prueba local específica: `python tests/request_logging.py`, con la instancia
+de pruebas en el puerto 8082. Comprueba respuestas 200, 204, 400, 401 y 413,
+correlación y exclusión de datos privados del registro de acceso.
+
 | Acción | Profesor | Coordinador |
 | --- | --- | --- |
 | Iniciar sesión y cambiar su contraseña | Sí | Sí |
